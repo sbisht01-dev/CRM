@@ -1,0 +1,52 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius-card);
+  padding: var(--space-r) var(--space-sm) var(--space-sm);
+  border: 1px solid rgba(217, 219, 233, 0.5);
+  box-shadow: var(--shadow-xs);
+  min-width: 0;
+  overflow: hidden;
+}
+.tabs {
+  margin-bottom: var(--space-sm);
+}
+.tabs button {
+  padding: 0 6px;
+}
+.body {
+  /* Room for four rows + "View more" so switching tabs doesn't make the card jump. */
+  min-height: 372px;
+}
+.pane {
+  touch-action: pan-y;
+}
+.dots {
+  display: none;
+  justify-content: center;
+  gap: 6px;
+  padding-top: var(--space-r);
+}
+.dot,
+.dotOn {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--muted-black-2);
+  transition: width var(--dur) var(--ease-out), background var(--dur);
+}
+.dotOn {
+  width: 18px;
+  background: var(--brand-100);
+}
+@media (hover: none) {
+  .dots {
+    display: flex;
+  }
+}
+@media (max-width: 767px) {
+  .body {
+    min-height: 0;
+  }
+}

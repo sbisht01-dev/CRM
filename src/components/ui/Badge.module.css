@@ -1,0 +1,79 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  max-width: 100%;
+  white-space: nowrap;
+  line-height: 1;
+}
+.md {
+  height: 28px;
+  padding: 0 var(--space-r);
+  font-size: var(--fs-caption);
+}
+.sm {
+  height: 22px;
+  padding: 0 var(--space-s);
+  font-size: 11px;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.badge svg {
+  flex-shrink: 0;
+}
+
+.neutral {
+  background: var(--neutral-ls);
+  color: var(--neutral-ds);
+}
+.brand {
+  background: var(--brand-10);
+  color: var(--brand-100);
+}
+.blue {
+  background: var(--blue-ls);
+  color: var(--blue-ds);
+}
+.green {
+  background: var(--green-ls);
+  color: var(--green-ds);
+}
+.yellow {
+  background: var(--yellow-ls);
+  color: var(--yellow-ds);
+}
+.red {
+  background: var(--red-ls);
+  color: var(--red-ds);
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+.count_brand {
+  background: var(--brand-10);
+  color: var(--brand-100);
+}
+.count_red {
+  background: var(--red-ds);
+  color: var(--white);
+}
+.count_neutral {
+  background: var(--off-white);
+  color: var(--neutral-ds);
+}

@@ -1,0 +1,184 @@
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-r);
+}
+.states {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-r);
+  border-radius: var(--space-r);
+  background: var(--off-white);
+}
+.statesLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-black);
+}
+.stateRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.stateLine {
+  flex: 0 1 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--muted-black-2);
+}
+.stateLineOn {
+  background: var(--brand-100);
+}
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--space-r) 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--white);
+  border: 1px solid var(--muted-black-2);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--mid-dark);
+  transition: all var(--dur);
+  white-space: nowrap;
+}
+.state:hover {
+  border-color: var(--brand-60);
+}
+.stateDot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--off-white);
+  font-size: 10px;
+  font-weight: 600;
+}
+.stateDone {
+  border-color: var(--brand-50);
+  color: var(--brand-100);
+}
+.stateDone .stateDot {
+  background: var(--brand-50);
+  color: var(--brand-100);
+}
+.stateOn {
+  background: var(--brand-100);
+  border-color: var(--brand-100);
+  color: var(--white);
+}
+.stateOn .stateDot {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--white);
+}
+.won {
+  background: var(--green-ds);
+  border-color: var(--green-ds);
+}
+.lost {
+  background: var(--red-ds);
+  border-color: var(--red-ds);
+}
+.reason {
+  overflow: hidden;
+}
+.reasonChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-s);
+}
+.reasonChip {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  border: 1px dashed var(--muted-black-2);
+  font-size: var(--fs-caption);
+  color: var(--mid-dark);
+  transition: all var(--dur);
+}
+.reasonChip:hover {
+  border-color: var(--brand-60);
+  color: var(--brand-100);
+}
+.reasonChipOn {
+  border-style: solid;
+  border-color: var(--brand-100);
+  background: var(--brand-10);
+  color: var(--brand-100);
+}
+
+/* progress */
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+.track {
+  display: flex;
+  gap: 6px;
+  transition: opacity var(--dur);
+}
+.trackMuted {
+  opacity: 0.45;
+}
+.seg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.bars {
+  display: flex;
+  gap: 3px;
+}
+.bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--muted-black-2);
+}
+.barOn {
+  background: var(--brand-100);
+}
+.barWon {
+  background: var(--green-ds);
+}
+.barLost {
+  background: var(--red-ds);
+}
+.segLabel {
+  font-size: 11px;
+  color: var(--muted-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.segLabelOn {
+  color: var(--black);
+  font-weight: 600;
+}
+.exit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+}
+.exitHold {
+  background: var(--yellow-ls);
+  color: var(--yellow-ds);
+}
+.exitDq {
+  background: var(--red-ls);
+  color: var(--red-ds);
+}

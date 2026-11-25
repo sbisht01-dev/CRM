@@ -1,0 +1,602 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.tabs {
+  display: flex;
+  gap: var(--space-s);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  height: 44px;
+  padding: 0 var(--space-r);
+  color: var(--muted-black);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--dur);
+}
+.tab:hover {
+  color: var(--black);
+}
+.tabActive {
+  color: var(--brand-100);
+}
+.tabLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand-100);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-s);
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-r);
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-r);
+  flex-wrap: wrap;
+}
+.search {
+  flex: 1;
+  min-width: 240px;
+}
+.filter select {
+  height: 42px;
+  min-width: 170px;
+  border-radius: var(--radius-button);
+}
+.spacer {
+  flex: 1;
+}
+
+/* users table */
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-r);
+  min-width: 0;
+}
+.userText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.userName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--black);
+  font-weight: 500;
+}
+.userMail {
+  font-size: var(--fs-table);
+  color: var(--neutral-ds);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.roleCell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+.roleDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.roleSelect select {
+  height: 34px;
+  min-width: 150px;
+  border-radius: 8px;
+  font-size: var(--fs-table);
+}
+.mCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-r);
+}
+.mRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+.mRow > :first-child {
+  flex: 1;
+}
+
+/* invite modal */
+.inviteList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+.inviteRow {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr auto;
+  gap: var(--space-s);
+  align-items: start;
+}
+.rowRemove {
+  margin-top: 5px;
+}
+.rowRemoveFirst {
+  margin-top: 34px;
+}
+.inviteFoot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-r);
+  margin-top: var(--space-sm);
+  flex-wrap: wrap;
+}
+.warn {
+  font-size: var(--fs-caption);
+  color: var(--red-ds);
+}
+.transfer {
+  display: flex;
+  gap: var(--space-r);
+  padding: var(--space-r);
+  margin-bottom: var(--space-sm);
+  border-radius: var(--space-r);
+  background: var(--yellow-ls);
+  color: var(--yellow-ds);
+  font-size: var(--fs-table);
+}
+.transfer svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* roles */
+.rolesGrid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: var(--space-l);
+  align-items: start;
+}
+.roleList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--space-sm));
+}
+.roleItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-r);
+  width: 100%;
+  padding: var(--space-r);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(217, 219, 233, 0.6);
+  background: var(--white);
+  text-align: left;
+  transition: border-color var(--dur), box-shadow var(--dur);
+}
+.roleItem:hover {
+  border-color: var(--brand-50);
+}
+.roleItemActive,
+.roleItemActive:hover {
+  border-color: var(--brand-100);
+  box-shadow: 0 0 0 1px var(--brand-100);
+}
+.roleSwatch,
+.roleSwatchLg {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.roleSwatchLg {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.roleItemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.roleItemName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+.editor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  padding-bottom: var(--space-l);
+}
+.editorHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.editorTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-r);
+}
+.editorTitle h3 {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.editorActions {
+  display: flex;
+  gap: var(--space-s);
+}
+.lockNote {
+  display: flex;
+  gap: var(--space-s);
+  align-items: flex-start;
+  padding: var(--space-r);
+  border-radius: var(--space-r);
+  background: var(--brand-10);
+  color: var(--brand-100);
+  font-size: var(--fs-table);
+}
+.lockNote svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.editorFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+}
+.colors {
+  display: flex;
+  gap: 6px;
+  height: 48px;
+  align-items: center;
+}
+.color {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--white);
+  transition: transform var(--dur), box-shadow var(--dur);
+}
+.color:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+.colorOn {
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 4px currentColor;
+  color: var(--white);
+}
+.color:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.permGroups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.permGroup {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-s) var(--space-sm) var(--space-sm);
+}
+.permGroupHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.groupToggle {
+  margin-left: auto;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  color: var(--brand-100);
+}
+.groupToggle:hover {
+  text-decoration: underline;
+}
+.perm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-r);
+  padding: 10px 0;
+  cursor: pointer;
+}
+.perm + .perm {
+  border-top: 1px dashed var(--border);
+}
+.permLocked {
+  cursor: default;
+}
+.permText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.permName {
+  font-weight: 500;
+  font-size: var(--fs-body);
+}
+.members {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+.memberList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+.member {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 3px;
+  border-radius: var(--radius-full);
+  background: var(--off-white);
+  font-size: var(--fs-caption);
+}
+.saveBar {
+  position: sticky;
+  bottom: var(--space-sm);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-s) var(--space-s) var(--space-sm);
+  border-radius: var(--space-r);
+  background: var(--black);
+  color: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+.saveBar span {
+  flex: 1;
+  font-weight: 500;
+}
+.saveGhost {
+  color: #c9c9cf !important;
+}
+.saveGhost:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--white) !important;
+}
+
+/* matrix */
+.matrixWrap {
+  overflow-x: auto;
+  background: var(--white);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(217, 219, 233, 0.6);
+}
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-table);
+}
+.matrix th {
+  position: sticky;
+  top: 0;
+  background: var(--table-head);
+  font-weight: 500;
+  padding: 10px var(--space-sm);
+  text-align: center;
+  white-space: nowrap;
+}
+.matrix th:first-child,
+.matrix td:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: inherit;
+  z-index: 1;
+}
+.matrix th:first-child {
+  background: var(--table-head);
+  z-index: 2;
+}
+.matrix tbody tr {
+  background: var(--white);
+}
+.matrix td {
+  padding: 8px var(--space-sm);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.matrixRole {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.matrixGroup td {
+  background: var(--off-white) !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-black);
+}
+.matrixCell {
+  text-align: center;
+}
+.cellBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-checkbox);
+  border: 1.5px solid var(--muted-black-2);
+  color: var(--white);
+  transition: all var(--dur);
+}
+.cellBtn:hover:not(:disabled) {
+  border-color: var(--brand-100);
+}
+.cellOn {
+  background: var(--brand-100);
+  border-color: var(--brand-100);
+}
+.cellBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* audit */
+.audit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+.auditDay {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-black);
+  margin-bottom: var(--space-s);
+}
+.auditList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--white);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(217, 219, 233, 0.6);
+}
+.auditItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-r);
+  padding: var(--space-r) var(--space-sm);
+}
+.auditItem + .auditItem {
+  border-top: 1px solid var(--border);
+}
+.auditIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--brand-10);
+  color: var(--brand-100);
+  flex-shrink: 0;
+}
+.auditBody {
+  flex: 1;
+  min-width: 0;
+  padding-top: 5px;
+}
+.auditBody strong {
+  font-weight: 600;
+}
+.auditDetail {
+  margin-top: 2px;
+  font-size: var(--fs-caption);
+  color: var(--neutral-ds);
+  overflow-wrap: anywhere;
+}
+.auditMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+  font-size: var(--fs-caption);
+  color: var(--muted-black);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .permGroups {
+    grid-template-columns: 1fr;
+  }
+  .rolesGrid {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s);
+  }
+  .search {
+    min-width: 100%;
+  }
+  .filter {
+    flex: 1;
+  }
+  .rolesGrid {
+    grid-template-columns: 1fr;
+  }
+  .roleList {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .roleList li {
+    flex: 0 0 220px;
+  }
+  .editorFields {
+    grid-template-columns: 1fr;
+  }
+  .inviteRow {
+    grid-template-columns: 1fr auto;
+    padding: var(--space-r);
+    border: 1px solid var(--border);
+    border-radius: var(--space-r);
+  }
+  .inviteRow > :nth-child(2),
+  .inviteRow > :nth-child(3) {
+    grid-column: 1;
+  }
+  .rowRemove {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .rowRemoveFirst {
+    margin-top: 34px;
+  }
+  .auditMeta {
+    display: none;
+  }
+}

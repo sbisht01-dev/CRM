@@ -1,0 +1,112 @@
+.scroller {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-card);
+  background: var(--white);
+  border: 1px solid rgba(217, 219, 233, 0.6);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-body);
+}
+.table th:first-child,
+.table td:first-child {
+  padding-left: var(--space-sm);
+}
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--table-head);
+  height: 40px;
+  padding: 0 var(--space-r);
+  text-align: left;
+  font-weight: 400;
+  font-size: var(--fs-body);
+  color: var(--black);
+  white-space: nowrap;
+}
+.table td {
+  height: 74px;
+  padding: var(--space-s) var(--space-r);
+  border-bottom: 1px solid var(--muted-black-2);
+  color: var(--neutral-ds);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table tbody tr {
+  transition: background var(--dur);
+}
+.clickable {
+  cursor: pointer;
+}
+.table tbody tr.clickable:hover {
+  background: #fafaff;
+}
+.selectedRow {
+  background: var(--brand-10) !important;
+}
+.check {
+  width: 48px;
+  padding-right: 0 !important;
+}
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  font-weight: inherit;
+}
+.sortIdle {
+  opacity: 0;
+  color: var(--muted-black);
+  transition: opacity var(--dur);
+}
+.sortBtn:hover .sortIdle {
+  opacity: 1;
+}
+.sortActive {
+  color: var(--brand-100);
+}
+
+@media (max-width: 1599px) {
+  .hide_xxl {
+    display: none;
+  }
+}
+@media (max-width: 1279px) {
+  .hide_xl {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .hide_lg {
+    display: none;
+  }
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--muted-black-2);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  transition: border-color var(--dur), transform var(--dur-fast);
+}
+.card.clickable:active {
+  transform: scale(0.99);
+  border-color: var(--brand-60);
+}
+.more {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-sm);
+}

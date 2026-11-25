@@ -1,0 +1,101 @@
+/*
+ * Design tokens — mirrored 1:1 from the Figma variable collections
+ * (Font / Primary / Semantic / Radius / Spacing). Components must only
+ * reference these variables, never raw values, so the language stays
+ * consistent as the product grows.
+ */
+:root {
+  /* ── Primary ─────────────────────────────── */
+  --brand-100: #4654f5;
+  --brand-80: #666ffc;
+  --brand-70: #7b84f9;
+  --brand-60: #a7aefd;
+  --brand-50: #d7dafe;
+  --brand-10: #f3f4ff; /* derived tint for hover surfaces */
+
+  --white: #ffffff;
+  --off-white: #f5f5f7;
+  --black: #1d1d1f;
+  --mid-dark: #434344;
+  --muted-black: #86868b;
+  --muted-black-2: #d9dbe9;
+
+  /* ── Semantic ────────────────────────────── */
+  --green-ls: #ebf5ed;
+  --green-ds: #248a3d;
+  --blue-ls: #e6f0fa;
+  --blue-ds: #0066cc;
+  --red-ls: #fcecee;
+  --red-ds: #d70015;
+  --yellow-ls: #fff5e1;
+  --yellow-ds: #8a6700;
+  --neutral-ls: #f2f2f4;
+  --neutral-ds: #6e6e73;
+
+  /* ── Typography ──────────────────────────── */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --fs-h1: 32px;
+  --fs-h2: 24px;
+  --fs-h3: 18px;
+  --fs-body: 14px;
+  --fs-table: 13px;
+  --fs-caption: 12px;
+  --fs-label: 14px;
+
+  --fw-h1: 600;
+  --fw-h2: 600;
+  --fw-h3: 500;
+  --fw-label: 500;
+  --fw-body: 400;
+  --fw-caption: 400;
+
+  --color-h1: var(--black);
+  --color-h2: var(--black);
+  --color-h3: var(--black);
+  --color-body: var(--black);
+  --color-label: #6e6e73;
+
+  /* ── Radius ──────────────────────────────── */
+  --radius-checkbox: 6px;
+  --radius-button: 10px;
+  --radius-card: 16px;
+  --radius-modal: 24px;
+  --radius-full: 9999px;
+
+  /* ── Spacing ─────────────────────────────── */
+  --btn-py: 12px;
+  --btn-px: 16px;
+  --pad-card: 24px;
+  --space-xxl: 48px;
+  --space-xl: 32px;
+  --space-l: 24px;
+  --space-sm: 16px;
+  --space-r: 12px;
+  --space-s: 8px;
+  --space-xs: 4px;
+
+  /* ── Surfaces / elevation (derived) ──────── */
+  --surface: var(--white);
+  --canvas: var(--off-white);
+  --border: #e6e7f0;
+  --border-strong: var(--muted-black-2);
+  --table-head: #dfe1ee;
+  --shadow-xs: 0 1px 2px rgba(29, 29, 31, 0.04);
+  --shadow-sm: 0 1px 3px rgba(29, 29, 31, 0.06), 0 1px 2px rgba(29, 29, 31, 0.04);
+  --shadow-md: 0 8px 24px -8px rgba(29, 29, 31, 0.12), 0 2px 6px rgba(29, 29, 31, 0.04);
+  --shadow-lg: 0 24px 64px -16px rgba(29, 29, 31, 0.24);
+  --ring: 0 0 0 3px rgba(70, 84, 245, 0.22);
+
+  /* ── Layout ──────────────────────────────── */
+  --sidebar-w: 232px;
+  --sidebar-w-collapsed: 76px;
+  --topbar-h: 64px;
+  --mobile-nav-h: 64px;
+  --content-max: 1360px;
+
+  /* ── Motion ──────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+}

@@ -1,0 +1,168 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-l);
+  align-items: start;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+.narrow {
+  max-width: 720px;
+}
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.members {
+  list-style: none;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+}
+.members li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-r);
+  padding: var(--space-r) 0;
+  border-top: 1px solid var(--border);
+}
+.memberText {
+  flex: 1;
+  min-width: 0;
+}
+.memberText p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+.roleSelect select {
+  height: 36px;
+  border-radius: 8px;
+  min-width: 140px;
+  font-size: var(--fs-table);
+}
+.roles {
+  display: grid;
+  gap: var(--space-s);
+  margin-top: var(--space-sm);
+}
+.role {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px var(--space-r);
+  border-radius: var(--radius-button);
+  border: 1px solid var(--muted-black-2);
+  text-align: left;
+  transition: all var(--dur);
+}
+.role:hover {
+  border-color: var(--brand-60);
+}
+.roleOn {
+  border-color: var(--brand-100);
+  background: var(--brand-10);
+}
+.roleName {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+  color: var(--black);
+}
+.roleOn .roleName svg {
+  color: var(--brand-100);
+}
+.current {
+  background: linear-gradient(110deg, var(--brand-10), var(--white) 60%);
+}
+.currentRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-button);
+  background: var(--brand-100);
+  color: var(--white);
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-l);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+.planCurrent {
+  border-color: var(--brand-100);
+  box-shadow: 0 0 0 1px var(--brand-100);
+}
+.price {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.price span {
+  font-size: var(--fs-table);
+  font-weight: 400;
+  color: var(--muted-black);
+}
+.features {
+  list-style: none;
+  margin: var(--space-s) 0 var(--space-sm);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  flex: 1;
+  font-size: var(--fs-table);
+}
+.features li {
+  display: flex;
+  gap: var(--space-s);
+  align-items: flex-start;
+}
+.features svg {
+  color: var(--green-ds);
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+@media (max-width: 1023px) {
+  .grid,
+  .plans {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767px) {
+  .page {
+    gap: var(--space-sm);
+  }
+  .members li {
+    flex-wrap: wrap;
+  }
+  .roleSelect {
+    margin-left: 48px;
+  }
+}
+.seatRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: var(--space-sm);
+}

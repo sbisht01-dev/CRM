@@ -1,0 +1,67 @@
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-r);
+  min-width: 0;
+}
+.nameText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.primary {
+  color: var(--black);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--muted-black-2);
+  transition: text-decoration-color var(--dur), color var(--dur);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+tr:hover .primary {
+  color: var(--brand-100);
+  text-decoration-color: var(--brand-60);
+}
+.sub {
+  font-size: var(--fs-table);
+  color: var(--neutral-ds);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 190px;
+}
+.copy {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border-radius: 8px;
+  color: var(--neutral-ds);
+  flex-shrink: 0;
+  transition: background var(--dur), color var(--dur);
+}
+.copy:hover {
+  background: var(--off-white);
+  color: var(--black);
+}
+.copied {
+  color: var(--green-ds);
+}
+.stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.top {
+  color: var(--black);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bottom {
+  font-size: var(--fs-caption);
+  color: var(--muted-black);
+}
