@@ -71,4 +71,15 @@ export const uid = (p = 'id') => `${p}_${Math.random().toString(36).slice(2, 9)}
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
+/** Accepts "meet.google.com/abc" or a full http(s) URL; returns a safe absolute URL, or undefined if it isn't one. */
+export const toWebUrl = (raw: string) => {
+  const v = raw.trim();
+  try {
+    const u = new URL(/^https?:\/\//i.test(v) ? v : `https://${v}`);
+    return u.hostname.includes('.') && !u.username ? u.href : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 export const pluralize = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`;

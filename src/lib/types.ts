@@ -167,6 +167,8 @@ export interface Task {
   ownerId: ID;
   sourceActivityId?: ID;
   paused?: boolean;
+  /** Video-call / invite URL — meetings only. */
+  link?: string;
 }
 
 /* ── Opportunities ─────────────────────────── */

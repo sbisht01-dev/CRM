@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarDays, ChevronLeft, ChevronRight, Plus, SlidersHorizontal } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Plus, SlidersHorizontal, Video } from 'lucide-react';
 import { activityLabel } from '@/lib/constants';
 import { isOverdue } from '@/lib/derive';
 import { cx, fmtTime, isSameDay, startOfDay } from '@/lib/format';
@@ -15,7 +15,19 @@ import s from './Calendar.module.css';
 const START = 7;
 const END = 21;
 const ROW = 64;
+/** Events closer together than this would cover each other, so they sit side by side. */
+const CLASH_MS = 55 * 60_000;
 const WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+/** Opens the meeting link; rendered only for open meetings that have one. */
+function JoinLink({ task }: { task: Task }) {
+  if (task.kind !== 'meeting' || !task.link || task.done) return null;
+  return (
+    <a className={s.join} href={task.link} target="_blank" rel="noreferrer" aria-label={`Join ${task.title}`} title={task.link}>
+      <Video size={14} /> Join
+    </a>
+  );
+}
 
 export default function Calendar() {
   const { state, me } = useCrm();
@@ -33,6 +45,16 @@ export default function Calendar() {
 
   const mine = useMemo(() => state.tasks.filter((t) => t.ownerId === me?.id && !t.paused && (kind === 'all' || t.kind === kind)), [state.tasks, me, kind]);
   const today = mine.filter((t) => isSameDay(t.due, day)).sort((a, b) => +new Date(a.due) - +new Date(b.due));
+
+  const clash = (a: Task, b: Task) => a !== b && Math.abs(+new Date(a.due) - +new Date(b.due)) < CLASH_MS;
+  const lanes: number[] = [];
+  today.forEach((t, i) => {
+    const taken = lanes.filter((_, j) => clash(today[j], t));
+    let lane = 0;
+    while (taken.includes(lane)) lane++;
+    lanes[i] = lane;
+  });
+  const laneWidth = `(100% - 16px) / ${Math.max(0, ...lanes) + 1}`;
 
   const days = useMemo(() => {
     const first = new Date(month);
@@ -53,6 +75,7 @@ export default function Calendar() {
     return d.toISOString();
   };
 
+  const add = (h: number) => open({ kind: 'addTask', due: at(h), schedule: true });
   const openTask = (t: Task) => !t.done && open({ kind: 'logActivity', taskId: t.id, companyId: t.companyId, contactId: t.contactId, type: t.kind });
   const company = (id: string) => state.companies.find((c) => c.id === id)?.name;
 
@@ -92,8 +115,8 @@ export default function Calendar() {
               </span>
             )}
           />
-          <Button icon={<Plus size={16} />} onClick={() => open({ kind: 'addTask', due: at(10) })}>
-            <span className={s.hideXs}>Add Task</span>
+          <Button icon={<Plus size={16} />} aria-label="Add call or meeting" onClick={() => add(10)}>
+            <span className={s.hideXs}>Add call / meeting</span>
           </Button>
         </div>
       </div>
@@ -103,17 +126,20 @@ export default function Calendar() {
         {isMobile ? (
           <div className={s.agenda}>
             {today.length === 0 ? (
-              <EmptyState compact title="Nothing scheduled" description="Tap + to plan a call, meeting or research block." />
+              <EmptyState compact title="Nothing scheduled" description="Tap + to add a call or meeting." />
             ) : (
               today.map((t, i) => (
-                <motion.button key={t.id} className={cx(s.agendaItem, s[`k_${t.kind}`], t.done && s.done)} onClick={() => openTask(t)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0, transition: { delay: i * 0.04 } }}>
-                  <span className={s.agendaTime}>{fmtTime(t.due)}</span>
-                  <span className={s.agendaBody}>
-                    <strong>{t.title}</strong>
-                    <span>{company(t.companyId)}</span>
-                  </span>
-                  {isOverdue(t) && <span className={s.overdue}>Overdue</span>}
-                </motion.button>
+                <motion.div key={t.id} className={cx(s.agendaItem, s[`k_${t.kind}`], t.done && s.done)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0, transition: { delay: i * 0.04 } }}>
+                  <button className={s.agendaMain} onClick={() => openTask(t)}>
+                    <span className={s.agendaTime}>{fmtTime(t.due)}</span>
+                    <span className={s.agendaBody}>
+                      <strong>{t.title}</strong>
+                      <span>{company(t.companyId)}</span>
+                    </span>
+                    {isOverdue(t) && <span className={s.overdue}>Overdue</span>}
+                  </button>
+                  <JoinLink task={t} />
+                </motion.div>
               ))
             )}
           </div>
@@ -128,30 +154,32 @@ export default function Calendar() {
             </div>
             <div className={s.slots}>
               {Array.from({ length: END - START }, (_, i) => (
-                <button key={i} className={s.slot} style={{ height: ROW }} onClick={() => open({ kind: 'addTask', due: at(START + i) })} aria-label={`Add task at ${START + i}:00`} />
+                <button key={i} className={s.slot} style={{ height: ROW }} onClick={() => add(START + i)} aria-label={`Add call or meeting at ${START + i}:00`} />
               ))}
               <AnimatePresence>
                 {today.map((t, i) => {
                   const d = new Date(t.due);
                   const top = Math.max(0, (d.getHours() - START) * ROW + (d.getMinutes() / 60) * ROW);
-                  const overlap = today.slice(0, i).filter((x) => Math.abs(+new Date(x.due) - +d) < 45 * 60_000).length;
+                  const shared = today.some((x) => clash(x, t));
                   return (
-                    <motion.button
+                    <motion.div
                       key={t.id}
                       className={cx(s.event, s[`k_${t.kind}`], t.done && s.done, isOverdue(t) && s.eventOverdue)}
-                      style={{ top: top + 4, left: `calc(8px + ${overlap * 46}%)`, width: overlap ? '46%' : undefined }}
-                      onClick={() => openTask(t)}
+                      style={{ top: top + 4, left: `calc(8px + ${lanes[i]} * ${laneWidth})`, width: shared ? `calc(${laneWidth} - 4px)` : undefined }}
                       initial={{ opacity: 0, scale: 0.96 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0 }}
                     >
-                      <span className={s.eventTitle}>
-                        <ActivityIcon type={t.kind} size={13} /> {t.title}
-                      </span>
-                      <span className={s.eventMeta}>
-                        {company(t.companyId)} · {fmtTime(t.due)}
-                      </span>
-                    </motion.button>
+                      <button className={s.eventMain} onClick={() => openTask(t)}>
+                        <span className={s.eventTitle}>
+                          <ActivityIcon type={t.kind} size={13} /> {t.title}
+                        </span>
+                        <span className={s.eventMeta}>
+                          {company(t.companyId)} · {fmtTime(t.due)}
+                        </span>
+                      </button>
+                      <JoinLink task={t} />
+                    </motion.div>
                   );
                 })}
               </AnimatePresence>

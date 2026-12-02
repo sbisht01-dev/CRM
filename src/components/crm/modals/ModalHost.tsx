@@ -19,7 +19,7 @@ export function ModalHost() {
         onClose={close}
         {...(modal?.kind === 'logActivity' ? { companyId: modal.companyId, contactId: modal.contactId, type: modal.type, taskId: modal.taskId } : {})}
       />
-      <AddTaskModal open={modal?.kind === 'addTask'} onClose={close} {...(modal?.kind === 'addTask' ? { companyId: modal.companyId, contactId: modal.contactId, due: modal.due } : {})} />
+      <AddTaskModal open={modal?.kind === 'addTask'} onClose={close} {...(modal?.kind === 'addTask' ? { companyId: modal.companyId, contactId: modal.contactId, due: modal.due, schedule: modal.schedule } : {})} />
       <AddOpportunityModal open={modal?.kind === 'addOpportunity'} onClose={close} companyId={modal?.kind === 'addOpportunity' ? modal.companyId : undefined} />
       <MoveStageModal />
       <CommandPalette open={modal?.kind === 'command'} onClose={close} />

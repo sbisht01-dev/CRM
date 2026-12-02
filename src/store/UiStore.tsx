@@ -7,7 +7,8 @@ export type ModalState =
   | { kind: 'addCompany' }
   | { kind: 'addContact'; companyId?: ID }
   | { kind: 'logActivity'; companyId?: ID; contactId?: ID; type?: ActivityType; taskId?: ID }
-  | { kind: 'addTask'; companyId?: ID; contactId?: ID; due?: string }
+  /** `schedule` limits the modal to calls and meetings (My Calendar). */
+  | { kind: 'addTask'; companyId?: ID; contactId?: ID; due?: string; schedule?: boolean }
   | { kind: 'addOpportunity'; companyId?: ID }
   | { kind: 'moveStage'; oppId: ID; stage?: Stage; state?: StageState }
   | { kind: 'command' }
